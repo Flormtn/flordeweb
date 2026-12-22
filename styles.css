@@ -33,6 +33,13 @@
   box-sizing: border-box;
 }
 
+/* Scroll suave al ir a una sección, salvo que la persona haya pedido "reducir movimiento" */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--fuente-texto);
@@ -286,6 +293,18 @@ input:focus-visible {
   font-size: 1.1rem;
 }
 
+.buscador button svg {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.buscador button:hover svg {
+  stroke: var(--azul);
+}
+
 .icono-boton {
   border: 0;
   background: transparent;
@@ -453,11 +472,11 @@ input:focus-visible {
   background: var(--gris-0);
 }
 
-.tarjetas {
+/*.tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+ grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1.5rem;
-}
+}*/
 
 .tarjeta {
   background: var(--blanco);
@@ -510,7 +529,7 @@ input:focus-visible {
 }
 
 .tarjeta__cuerpo .boton {
-  align-self: center;
+  align-self: flex-start;
 }
 
 /* el botón mide lo que mide su texto y queda centrado */
@@ -536,6 +555,98 @@ input:focus-visible {
 .destacados__pie {
   text-align: center;
   margin-top: 2.5rem;
+}
+
+/* ---------- Carrusel de tratamientos ---------- */
+.carrusel {
+  position: relative;
+  --espacio: 1.2rem;
+}
+
+.tarjetas {
+  display: flex;
+  gap: var(--espacio);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* al soltar, la card se acomoda sola */
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* oculta la barra de desplazamiento */
+  padding-block: .5rem;
+}
+
+.tarjetas::-webkit-scrollbar {
+  display: none;
+}
+
+/* Escritorio: 5 cards visibles */
+.tarjeta {
+  flex: 0 0 calc((100% - 4 * var(--espacio)) / 5);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.tarjeta__cuerpo {
+  padding: 1.1rem;
+}
+
+/* Tablet: 3 cards visibles */
+@media (max-width: 1100px) {
+  .tarjeta {
+    flex-basis: calc((100% - 2 * var(--espacio)) / 3);
+  }
+}
+
+/* Celular: 1 card a la vez */
+@media (max-width: 700px) {
+  .tarjeta {
+    flex-basis: 100%;
+  }
+}
+
+/* Flechas */
+.carrusel__controles {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.carrusel__flecha {
+  margin-top: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gris-1);
+  background: var(--blanco);
+  color: var(--azul);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  cursor: pointer;
+}
+
+.carrusel__flecha svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+.carrusel__flecha:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.carrusel__flecha[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjetas {
+    scroll-behavior: auto;
+  }
 }
 
 /* ---------- 20 años / Quiénes somos ---------- */
@@ -672,49 +783,197 @@ input:focus-visible {
   /* En celular la foto pasa debajo del texto y se difumina hacia arriba */
   .portada__grilla {
     min-height: 0;
-    padding-bottom: 1rem;
+    padding-bottom: 0;
+    gap: 1.5rem;
   }
 
+  /* La foto sale del margen del contenedor para ocupar todo el ancho de la pantalla (sin bordes blancos) */
   .portada__foto {
     position: relative;
-    width: 100%;
+    width: calc(100% + 2rem);
+    margin-inline: -1rem;
     height: 340px;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
   }
 
   .categorias {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .categorias li:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 0.6rem);
-  }
 
   .seccion {
     padding-block: 3rem;
   }
 }
 
-@media (max-width: 600px) {
-  .menu {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 1rem;
-  }
+/* ---------- Menú hamburguesa ---------- */
+/* En escritorio el botón no se muestra */
+.menu-boton {
+  display: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: .3rem;
+  color: var(--tinta);
+}
 
-  .buscador input {
-    width: 6.5rem;
+.menu-boton svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.menu-boton .icono-cerrar {
+  display: none;
+}
+
+/* Cuando el menú está abierto, las tres rayas se convierten en una X */
+.menu-boton[aria-expanded="true"] .icono-abrir {
+  display: none;
+}
+
+.menu-boton[aria-expanded="true"] .icono-cerrar {
+  display: block;
+}
+
+@media (max-width: 1000px) {
+
+  /* El encabezado queda en una sola fila: logo a la izquierda; perfil, carrito y hamburguesa a la derecha */
+  .cabecera__fila {
+    gap: .25rem;
   }
 
   .cabecera__acciones {
+    display: contents;
+    /* sus hijos (buscador, perfil, carrito) pasan a ser parte de la fila del encabezado */
+  }
+
+  .logo {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .icono-boton {
+    order: 2;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .menu-boton {
+    order: 3;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* El menú y el buscador están ocultos hasta que se abre la hamburguesa */
+  #menu-principal,
+  .buscador {
+    display: none;
     width: 100%;
   }
 
-  .buscador+.icono-boton {
-    margin-left: auto;
+  #menu-principal {
+    order: 4;
+  }
+
+  .buscador {
+    order: 5;
+    margin-block: .6rem 1rem;
+  }
+
+  .cabecera.menu-abierto #menu-principal {
+    display: block;
+  }
+
+  .cabecera.menu-abierto .buscador {
+    display: flex;
+  }
+
+  /* Si el menú no entra en pantallas muy bajas (celular horizontal), se puede desplazar */
+  .cabecera.menu-abierto {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .buscador input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  /* Los enlaces pasan a ser una lista vertical, con zonas de toque cómodas */
+  .menu {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu li {
+    border-top: 1px solid var(--gris-0);
+  }
+
+  .menu a {
+    display: block;
+    padding: .9rem .25rem;
+    border-bottom: 0;
+  }
+
+  .menu a:hover,
+  .menu a:focus-visible {
+    transform: none;
+  }
+}
+
+/* Tablet y celular: enlaces del footer más fáciles de tocar */
+@media (max-width: 900px) {
+  .pie a {
+    display: inline-block;
+    padding-block: .2rem;
+  }
+}
+
+/* Celulares angostos: logo un poco más chico para que todo entre en una fila */
+@media (max-width: 420px) {
+  .logo__imagen {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo__texto {
+    font-size: 1.4rem;
+  }
+
+  .logo__texto small {
+    font-size: .55rem;
+  }
+}
+
+/* Celulares muy angostos (320 px) */
+@media (max-width: 340px) {
+  .cabecera__fila {
+    gap: 0;
+  }
+
+  .logo {
+    gap: .5rem;
+  }
+
+  .logo__imagen {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo__texto {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .categoria {
+    padding-inline: .6rem;
+    font-size: .95rem;
   }
 }

@@ -32,7 +32,7 @@
             class="logo__ness">ness</span><small>ESTÉTICA INTEGRAL</small></span>
       </a>
 
-      <nav aria-label="Principal">
+      <nav id="menu-principal" aria-label="Principal">
         <ul class="menu">
           <li><a href="#tratamientos">Tratamientos</a></li>
           <li><a href="#categorias">Productos</a></li>
@@ -45,7 +45,12 @@
         <form class="buscador" role="search">
           <label for="buscar" class="visually-hidden" style="position:absolute;left:-999px">Buscar</label>
           <input id="buscar" type="search" placeholder="Buscar...">
-          <button type="submit" aria-label="Buscar">🔍</button>
+          <button type="submit" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4.5 4.5" />
+            </svg>
+          </button>
         </form>
         <button class="icono-boton" aria-label="Mi cuenta">
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
@@ -61,6 +66,16 @@
           <span class="carrito-cantidad">0</span>
         </button>
       </div>
+
+      <!-- Botón del menú hamburguesa: solo se ve en tablet y celular -->
+      <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <svg class="icono-abrir" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icono-cerrar" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -130,76 +145,96 @@
     <section class="seccion destacados" id="tratamientos">
       <div class="contenedor">
         <h2 class="seccion__titulo">Tratamientos destacados</h2>
-        <div class="tarjetas">
+        <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Tratamientos destacados">
 
-          <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="presoterapia.png" alt="Tratamiento de presoterapia"></div>
-            <div class="tarjeta__cuerpo">
-              <h3>Presoterapia</h3>
-              <p>Drenaje linfático mecánico para piernas y abdomen. Ayuda a reducir edemas y retención de líquidos.</p>
-              <span>Pack 8 sesiones</span>
-              <div class="tarjeta__precio">
-                <span class="precio-actual">$95.000</span>
-              </div>
-              <a class="boton boton--primario" href="#">Reservar</a>
-            </div>
-          </article>
 
-          <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="cama-solar.jpg" alt="Cama solar"></div>
-            <div class="tarjeta__cuerpo">
-              <h3>Cama solar</h3>
-              <p>Sesiones de 20 minutos que estimulan la pigmentación natural para un bronceado uniforme.</p>
-              <span>Pack 8 sesiones</span>
-              <div class="tarjeta__precio">
-                <span class="precio-actual">$95.000</span>
-              </div>
-              <a class="boton boton--primario" href="#">Reservar</a>
-            </div>
-          </article>
+          <div class="tarjetas">
 
-          <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="ondas-rusas.jpg" alt="Tratamiento de ondas rusas"></div>
-            <div class="tarjeta__cuerpo">
-              <h3>Ondas rusas</h3>
-              <p>Electrodos que producen contracciones musculares controladas para reafirmar y modelar la figura.</p>
-              <span>Pack 8 sesiones</span>
-              <div class="tarjeta__precio">
-                <span class="precio-actual">$95.000</span>
+            <article class="tarjeta">
+              <div class="tarjeta__imagen"><img src="presoterapia.png" alt="Tratamiento de presoterapia"></div>
+              <div class="tarjeta__cuerpo">
+                <h3>Presoterapia</h3>
+                <p>Drenaje linfático mecánico para piernas y abdomen. Ayuda a reducir edemas y retención de líquidos.
+                </p>
+                <span>Pack 8 sesiones</span>
+                <div class="tarjeta__precio">
+                  <span class="precio-actual">$95.000</span>
+                </div>
+                <a class="boton boton--primario" href="#">Reservar</a>
               </div>
-              <a class="boton boton--primario" href="#">Reservar</a>
-            </div>
-          </article>
+            </article>
 
-          <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="bandas-termicas.jpg" alt="Tratamiento de bandas térmicas"></div>
-            <div class="tarjeta__cuerpo">
-              <h3>Bandas térmicas</h3>
-              <p>Tratamiento térmico que estimula la circulación y favorece la eliminación de líquidos.</p>
-              <span>Pack 8 sesiones</span>
-              <div class="tarjeta__precio">
-                <span class="precio-actual">$66.000</span><span class="precio-anterior">$95.000</span>
+            <article class="tarjeta">
+              <div class="tarjeta__imagen"><img src="cama-solar.jpg" alt="Cama solar"></div>
+              <div class="tarjeta__cuerpo">
+                <h3>Cama solar</h3>
+                <p>Sesiones de 20 minutos que estimulan la pigmentación natural para un bronceado uniforme.</p>
+                <span>Pack 8 sesiones</span>
+                <div class="tarjeta__precio">
+                  <span class="precio-actual">$95.000</span>
+                </div>
+                <a class="boton boton--primario" href="#">Reservar</a>
               </div>
-              <a class="boton boton--primario" href="#">Reservar</a>
-            </div>
-          </article>
+            </article>
 
-          <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="ozonoterapia.jpg" alt="Tratamiento de ozonoterapia">
-              <span class="tarjeta__etiqueta">31% OFF</span>
-            </div>
-            <div class="tarjeta__cuerpo">
-              <h3>Ozonoterapia</h3>
-              <p>Cama de ozono corporal de unos 30 minutos. Desintoxica, oxigena y activa el metabolismo.</p>
-              <span>Pack 8 sesiones</span>
-              <div class="tarjeta__precio">
-                <span class="precio-actual">$66.000</span><span class="precio-anterior">$95.000</span>
+            <article class="tarjeta">
+              <div class="tarjeta__imagen"><img src="ondas-rusas.jpg" alt="Tratamiento de ondas rusas"></div>
+              <div class="tarjeta__cuerpo">
+                <h3>Ondas rusas</h3>
+                <p>Electrodos que producen contracciones musculares controladas para reafirmar y modelar la figura.</p>
+                <span>Pack 8 sesiones</span>
+                <div class="tarjeta__precio">
+                  <span class="precio-actual">$95.000</span>
+                </div>
+                <a class="boton boton--primario" href="#">Reservar</a>
               </div>
-              <a class="boton boton--primario" href="#">Reservar</a>
-            </div>
-          </article>
+            </article>
+
+            <article class="tarjeta">
+              <div class="tarjeta__imagen"><img src="bandas-termicas.jpg" alt="Tratamiento de bandas térmicas"></div>
+              <div class="tarjeta__cuerpo">
+                <h3>Bandas térmicas</h3>
+                <p>Tratamiento térmico que estimula la circulación y favorece la eliminación de líquidos.</p>
+                <span>Pack 8 sesiones</span>
+                <div class="tarjeta__precio">
+                  <span class="precio-actual">$66.000</span><span class="precio-anterior">$95.000</span>
+                </div>
+                <a class="boton boton--primario" href="#">Reservar</a>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <div class="tarjeta__imagen"><img src="ozonoterapia.jpg" alt="Tratamiento de ozonoterapia">
+                <span class="tarjeta__etiqueta">31% OFF</span>
+              </div>
+              <div class="tarjeta__cuerpo">
+                <h3>Ozonoterapia</h3>
+                <p>Cama de ozono corporal de unos 30 minutos. Desintoxica, oxigena y activa el metabolismo.</p>
+                <span>Pack 8 sesiones</span>
+                <div class="tarjeta__precio">
+                  <span class="precio-actual">$66.000</span><span class="precio-anterior">$95.000</span>
+                </div>
+                <a class="boton boton--primario" href="#">Reservar</a>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="carrusel__controles">
+            <button class="carrusel__flecha carrusel__flecha--prev" aria-label="Ver tratamientos anteriores">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <button class="carrusel__flecha carrusel__flecha--next" aria-label="Ver más tratamientos">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
 
         </div>
+
         <p class="destacados__pie"><a class="boton boton--borde" href="#">Ver todos los tratamientos</a></p>
       </div>
     </section>
@@ -215,7 +250,7 @@
           <p>En Fullness combinamos tratamientos faciales y corporales con productos profesionales, para acompañarte en
             cada etapa de tu cuidado personal.</p>
           <p>Cada tratamiento comienza con una evaluación y se puede combinar con otros, según lo que necesites.</p>
-          <a class="boton boton--primario" href="https://wa.me/5492323213360" >Consultanos por WhatsApp</a>
+          <a class="boton boton--primario" href="https://wa.me/5492323213360">Consultanos por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -292,6 +327,74 @@
         d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
     </svg>
   </a>
+
+  <script>
+    const pista = document.querySelector('.tarjetas');
+    const anterior = document.querySelector('.carrusel__flecha--prev');
+    const siguiente = document.querySelector('.carrusel__flecha--next');
+
+    // Cuánto se mueve cada clic: el ancho de una card más el espacio entre cards
+    function paso() {
+      const tarjeta = pista.querySelector('.tarjeta');
+      const espacio = parseFloat(getComputedStyle(pista).columnGap) || 0;
+      return tarjeta.offsetWidth + espacio;
+    }
+
+    // Muestra u oculta las flechas, y las desactiva al llegar al principio o al final
+    function actualizarFlechas() {
+      const haySobrante = pista.scrollWidth > pista.clientWidth + 1;
+      anterior.hidden = siguiente.hidden = !haySobrante;
+      anterior.disabled = pista.scrollLeft <= 1;
+      siguiente.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 1;
+    }
+
+    anterior.addEventListener('click', () => pista.scrollBy({left: -paso()}));
+    siguiente.addEventListener('click', () => pista.scrollBy({left: paso()}));
+    pista.addEventListener('scroll', actualizarFlechas);
+    window.addEventListener('resize', actualizarFlechas);
+    actualizarFlechas();
+
+    // El encabezado queda fijo arriba: dejamos ese espacio libre para que no tape el título de la sección
+    const cabecera = document.querySelector('.cabecera');
+    function ajustarMargenDeScroll() {
+      document.documentElement.style.scrollPaddingTop = cabecera.offsetHeight + 'px';
+    }
+    ajustarMargenDeScroll();
+    window.addEventListener('resize', ajustarMargenDeScroll);
+
+    // ----- Menú hamburguesa -----
+    const botonMenu = document.querySelector('.menu-boton');
+    const menuNav = document.getElementById('menu-principal');
+
+    // Abre o cierra el menú y actualiza los avisos de accesibilidad
+    function alternarMenu(abrir) {
+      cabecera.classList.toggle('menu-abierto', abrir);
+      botonMenu.setAttribute('aria-expanded', abrir);
+      botonMenu.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+      ajustarMargenDeScroll(); // la altura del encabezado cambia al abrir o cerrar
+    }
+
+    botonMenu.addEventListener('click', () => alternarMenu(!cabecera.classList.contains('menu-abierto')));
+
+    // Al tocar un enlace del menú, se cierra
+    menuNav.querySelectorAll('a').forEach(enlace => {
+      enlace.addEventListener('click', () => alternarMenu(false));
+    });
+
+    // Con Escape también se cierra, y el foco vuelve al botón
+    document.addEventListener('keydown', evento => {
+      if (evento.key === 'Escape' && cabecera.classList.contains('menu-abierto')) {
+        alternarMenu(false);
+        botonMenu.focus();
+      }
+    });
+
+    // Si la pantalla pasa a tamaño escritorio, el menú se cierra
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', evento => {
+      if (evento.matches) alternarMenu(false);
+    });
+  </script>
+
 </body>
 
 </html>
